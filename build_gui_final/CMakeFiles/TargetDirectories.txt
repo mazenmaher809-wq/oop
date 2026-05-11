@@ -1,0 +1,5 @@
+C:/Users/User/OneDrive/Desktop/emergency case/build_gui_final/CMakeFiles/emergency_system.dir
+C:/Users/User/OneDrive/Desktop/emergency case/build_gui_final/CMakeFiles/run.dir
+C:/Users/User/OneDrive/Desktop/emergency case/build_gui_final/CMakeFiles/INSTALL.dir
+C:/Users/User/OneDrive/Desktop/emergency case/build_gui_final/CMakeFiles/ALL_BUILD.dir
+C:/Users/User/OneDrive/Desktop/emergency case/build_gui_final/CMakeFiles/ZERO_CHECK.dir

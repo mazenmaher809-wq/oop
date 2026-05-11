@@ -1,0 +1,117 @@
+cmake_minimum_required(VERSION 3.12)
+project(EmergencyCaseManagementGUI)
+
+# Set C++ standard
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+# Find Qt6
+find_package(Qt6 REQUIRED COMPONENTS Core Widgets)
+
+# Enable Qt's MOC, UIC and RCC
+set(CMAKE_AUTOMOC ON)
+set(CMAKE_AUTOUIC ON)
+set(CMAKE_AUTORCC ON)
+
+# Include directories
+include_directories(${PROJECT_SOURCE_DIR}/include)
+include_directories(${PROJECT_SOURCE_DIR}/gui/include)
+
+# Source files
+set(SOURCES
+    gui/src/main.cpp
+    gui/src/MainWindow.cpp
+    gui/src/PatientRegistrationDialog.cpp
+    gui/src/VitalSignsDialog.cpp
+    gui/src/AISymptomDialog.cpp
+    gui/src/PatientQueueWidget.cpp
+    gui/src/PatientSearchDialog.cpp
+    gui/src/StatisticsDialog.cpp
+    gui/src/EmergencyOperationsDialog.cpp
+    gui/src/PatientDetailsDialog.cpp
+    src/Patient.cpp
+    src/HardwareDevice.cpp
+    src/AISymptomAnalyzer.cpp
+    src/DatabaseManager.cpp
+    src/EmergencySorter.cpp
+)
+
+# Header files
+set(HEADERS
+    gui/include/MainWindow.h
+    gui/include/PatientRegistrationDialog.h
+    gui/include/VitalSignsDialog.h
+    gui/include/AISymptomDialog.h
+    gui/include/PatientQueueWidget.h
+    gui/include/PatientSearchDialog.h
+    gui/include/StatisticsDialog.h
+    gui/include/EmergencyOperationsDialog.h
+    gui/include/PatientDetailsDialog.h
+    include/Patient.h
+    include/HardwareDevice.h
+    include/AISymptomAnalyzer.h
+    include/DatabaseManager.h
+    include/EmergencySorter.h
+)
+
+# UI files
+set(UI_FILES
+    gui/ui/MainWindow.ui
+    gui/ui/PatientRegistrationDialog.ui
+    gui/ui/VitalSignsDialog.ui
+    gui/ui/AISymptomDialog.ui
+    gui/ui/PatientQueueWidget.ui
+    gui/ui/PatientSearchDialog.ui
+    gui/ui/StatisticsDialog.ui
+    gui/ui/EmergencyOperationsDialog.ui
+    gui/ui/PatientDetailsDialog.ui
+)
+
+# Resource files
+set(RESOURCES
+    gui/resources/resources.qrc
+)
+
+# Create executable
+add_executable(emergency_system_gui ${SOURCES} ${HEADERS} ${UI_FILES} ${RESOURCES})
+
+# Link Qt libraries
+target_link_libraries(emergency_system_gui Qt6::Core Qt6::Widgets)
+
+# For Windows compatibility with filesystem
+if(MSVC)
+    target_compile_definitions(emergency_system_gui PRIVATE _CRT_SECURE_NO_WARNINGS)
+endif()
+
+# Set output directory
+set_target_properties(emergency_system_gui PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY ${PROJECT_BINARY_DIR}/bin
+)
+
+# Create build directories
+file(MAKE_DIRECTORY ${PROJECT_BINARY_DIR}/bin)
+file(MAKE_DIRECTORY ${PROJECT_BINARY_DIR}/database)
+
+# Copy database directory to build directory
+file(COPY ${PROJECT_SOURCE_DIR}/database DESTINATION ${PROJECT_BINARY_DIR})
+
+# Installation
+install(TARGETS emergency_system_gui
+    RUNTIME DESTINATION bin
+)
+
+# Custom target to run the application
+add_custom_target(run_gui
+    COMMAND emergency_system_gui
+    DEPENDS emergency_system_gui
+    WORKING_DIRECTORY ${PROJECT_BINARY_DIR}/bin
+    COMMENT "Running Emergency Management System GUI"
+)
+
+# Print configuration information
+message(STATUS "Emergency Case Management System GUI Configuration:")
+message(STATUS "  Qt Version: ${Qt6_VERSION}")
+message(STATUS "  C++ Standard: ${CMAKE_CXX_STANDARD}")
+message(STATUS "  Build Type: ${CMAKE_BUILD_TYPE}")
+message(STATUS "  Source Directory: ${PROJECT_SOURCE_DIR}")
+message(STATUS "  Binary Directory: ${PROJECT_BINARY_DIR}")

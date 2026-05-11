@@ -1,0 +1,10 @@
+^C:\USERS\USER\ONEDRIVE\DESKTOP\EMERGENCY CASE\BUILD_GUI_FINAL\CMAKEFILES\DF85332E4D1413EFAA7E5E269C4A7B81\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" "-SC:/Users/User/OneDrive/Desktop/emergency case" "-BC:/Users/User/OneDrive/Desktop/emergency case/build_gui_final" --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file "C:/Users/User/OneDrive/Desktop/emergency case/build_gui_final/EmergencyCaseManagement.sln"
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
